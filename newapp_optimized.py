@@ -86,10 +86,9 @@ class SpoolApp(App):
         instance.text_size = (size[0] - 20, None)
 
     def open_picker(self, instance):
-        download_dir = "/storage/emulated/0/Download"
+       download_dir = os.path.join(os.path.expanduser("~"), "Downloads")
         if not os.path.isdir(download_dir):
-            download_dir = "/storage/emulated/0"
-
+            download_dir = os.path.expanduser("~")
         chooser = FileChooserListView(
             path=download_dir,
             filters=["*.pdf", "*.PDF"],
