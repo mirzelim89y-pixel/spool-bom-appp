@@ -26,7 +26,6 @@ jobs:
         run: >
           pyinstaller --noconfirm --onedir --windowed
           --name SpoolBOM
-          --collect-all kivy
           --collect-all pdfplumber
           --collect-all pdfminer
           --collect-all pypdfium2
