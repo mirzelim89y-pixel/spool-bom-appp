@@ -1,0 +1,41 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install kivy pdfplumber openpyxl pyinstaller
+
+      - name: Build EXE
+        run: >
+          pyinstaller --noconfirm --onedir --windowed
+          --name SpoolBOM
+          --collect-all kivy
+          --collect-all pdfplumber
+          --collect-all pdfminer
+          --collect-all pypdfium2
+          --collect-all openpyxl
+          --hidden-import spool_bom_optimized
+          newapp_optimized.py
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpoolBOM-Windows
+          path: dist/SpoolBOM
